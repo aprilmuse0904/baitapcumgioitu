@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Trắc Nghiệm Giới Từ Tiếng Anh</title>
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Xanh dương đậm */
+            --light-blue: #e8f4fd;
+            --success-color: #28a745; /* Xanh lá */
+            --error-color: #dc3545; /* Đỏ */
+            --warning-bg: #fff3cd;
+            --warning-border: #ffc107;
+            --text-color: #333;
+            --border-color: #ddd;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: #f5f7fa;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        /* STICKY HEADER & PROGRESS BAR */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* PASSAGE BOX */
+        .passage-box {
+            background-color: #fff9db;
+            border-left: 5px solid #f1c40f;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .passage-title {
+            font-weight: bold;
+            color: #d35400;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* QUESTION BLOCK */
+        .question-block {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .question-block.unanswered-error {
+            border-color: var(--error-color);
+            position: relative;
+        }
+        
+        .question-block.unanswered-error::after {
+            content: "⚠️ Câu này chưa hoàn thành!";
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--error-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* OPTIONS GRID */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns */
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .option-btn:hover {
+            background-color: #f8f9fa;
+            border-color: #adb5bd;
+        }
+
+        .option-btn.selected {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* STYLES AFTER SUBMIT */
+        .option-btn.correct {
+            background-color: var(--success-color) !important;
+            color: white !important;
+            border-color: var(--success-color) !important;
+        }
+
+        .option-btn.incorrect {
+            background-color: var(--error-color) !important;
+            color: white !important;
+            border-color: var(--error-color) !important;
+            opacity: 0.8;
+        }
+
+        /* EXPLANATION */
+        .explanation {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: var(--light-blue);
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+            font-size: 0.95rem;
+        }
+        
+        .explanation strong {
+            color: var(--primary-color);
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 40px auto;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,86,179,0.3);
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            background-color: #004494;
+        }
+
+        /* RESULT AREA */
+        #result-area {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .score-message {
+            margin-top: 10px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="sticky-header">
+        <div class="header-content">
+            <div class="header-title">Bài Tập Trắc Nghiệm Giới Từ</div>
+            <div id="progress-text">0/30 câu</div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div id="result-area">
+            <div>Tổng điểm của bạn</div>
+            <div class="score-display" id="score-val">0/30</div>
+            <div class="score-message" id="score-msg"></div>
+        </div>
+
+        <form id="quiz-form">
+            <div class="passage-box">
+                <div class="passage-title">Phần 1</div>
+                <p>Hanoi is the capital of Vietnam. It is famous (1) _________ its old streets, delicious food, and beautiful lakes. The city is often crowded (2) _________ motorbikes, especially during rush hours. Small street food stalls and friendly people are typical (3) _________ Hanoi. Visitors love exploring its markets, temples, and the peaceful Hoan Kiem Lake.</p>
+            </div>
+
+            <div class="question-block" id="q1" data-correct="D">
+                <div class="question-text">Question 1</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(1, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(1, 'B')">B. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(1, 'C')">C. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(1, 'D')">D. for</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. for</strong><br>
+                    Giải thích: Cấu trúc <em>famous for</em> (nổi tiếng về cái gì).
+                </div>
+            </div>
+
+            <div class="question-block" id="q2" data-correct="C">
+                <div class="question-text">Question 2</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(2, 'A')">A. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(2, 'B')">B. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(2, 'C')">C. with</button>
+                    <button type="button" class="option-btn" onclick="selectOption(2, 'D')">D. in</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. with</strong><br>
+                    Giải thích: Cấu trúc <em>crowded with</em> (đông đúc bởi/với cái gì).
+                </div>
+            </div>
+
+            <div class="question-block" id="q3" data-correct="C">
+                <div class="question-text">Question 3</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(3, 'A')">A. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(3, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(3, 'C')">C. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(3, 'D')">D. out</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. of</strong><br>
+                    Giải thích: Cấu trúc <em>typical of</em> (tiêu biểu cho/đặc trưng của).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 2</div>
+                <p>Parents are often concerned (4) _________ their teens' future, health, and education. They want their children to be successful (5) _________ school and life. Teens should be aware (6) _________ their parents' care and advice. Good communication helps parents and teens understand each other better.</p>
+            </div>
+
+            <div class="question-block" id="q4" data-correct="D">
+                <div class="question-text">Question 4</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(4, 'A')">A. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(4, 'B')">B. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(4, 'C')">C. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(4, 'D')">D. about</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. about</strong><br>
+                    Giải thích: Cấu trúc <em>concerned about</em> (lo lắng/quan tâm về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q5" data-correct="A">
+                <div class="question-text">Question 5</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(5, 'A')">A. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(5, 'B')">B. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(5, 'C')">C. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(5, 'D')">D. on</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. in</strong><br>
+                    Giải thích: <em>Successful in school/life</em> (thành công trong trường học/cuộc sống).
+                </div>
+            </div>
+
+            <div class="question-block" id="q6" data-correct="B">
+                <div class="question-text">Question 6</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(6, 'A')">A. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(6, 'B')">B. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(6, 'C')">C. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(6, 'D')">D. at</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: B. of</strong><br>
+                    Giải thích: Cấu trúc <em>aware of</em> (nhận thức được/biết về).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 3</div>
+                <p>Teen issues are different (7) _________ those of children and adults. Many teens want to be independent (8) _________ their parents, making their own choices. They face challenges in school, friendships, and emotions. With support, they can become capable (9) _________ solving problems and making good decisions. Learning from mistakes helps them grow and become stronger.</p>
+            </div>
+
+            <div class="question-block" id="q7" data-correct="D">
+                <div class="question-text">Question 7</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(7, 'A')">A. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(7, 'B')">B. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(7, 'C')">C. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(7, 'D')">D. from</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. from</strong><br>
+                    Giải thích: Cấu trúc <em>different from</em> (khác với).
+                </div>
+            </div>
+
+            <div class="question-block" id="q8" data-correct="A">
+                <div class="question-text">Question 8</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(8, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(8, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(8, 'C')">C. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(8, 'D')">D. on</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. of</strong><br>
+                    Giải thích: Cấu trúc <em>independent of</em> (độc lập khỏi ai/cái gì).
+                </div>
+            </div>
+
+            <div class="question-block" id="q9" data-correct="C">
+                <div class="question-text">Question 9</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(9, 'A')">A. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(9, 'B')">B. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(9, 'C')">C. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(9, 'D')">D. with</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. of</strong><br>
+                    Giải thích: Cấu trúc <em>capable of + V-ing</em> (có khả năng làm gì).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 4</div>
+                <p>Family is very important in life. Parents are responsible (10) _________ taking care of their children and teaching them right from wrong. They are often worried (11) _________ their kids' health, safety, and future. Sometimes, siblings feel jealous (12) _________ each other when they don't get the same attention. Family members should be kind (13) _________ one another, support each other, and stay close to be happy together.</p>
+            </div>
+
+            <div class="question-block" id="q10" data-correct="C">
+                <div class="question-text">Question 10</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(10, 'A')">A. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(10, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(10, 'C')">C. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(10, 'D')">D. from</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. for</strong><br>
+                    Giải thích: Cấu trúc <em>responsible for</em> (chịu trách nhiệm cho).
+                </div>
+            </div>
+
+            <div class="question-block" id="q11" data-correct="B">
+                <div class="question-text">Question 11</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(11, 'A')">A. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(11, 'B')">B. about</button>
+                    <button type="button" class="option-btn" onclick="selectOption(11, 'C')">C. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(11, 'D')">D. on</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: B. about</strong><br>
+                    Giải thích: Cấu trúc <em>worried about</em> (lo lắng về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q12" data-correct="A">
+                <div class="question-text">Question 12</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(12, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(12, 'B')">B. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(12, 'C')">C. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(12, 'D')">D. for</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. of</strong><br>
+                    Giải thích: Cấu trúc <em>jealous of</em> (ghen tị với).
+                </div>
+            </div>
+
+             <div class="question-block" id="q13" data-correct="C">
+                <div class="question-text">Question 13</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(13, 'A')">A. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(13, 'B')">B. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(13, 'C')">C. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(13, 'D')">D. of</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. to</strong><br>
+                    Giải thích: Cấu trúc <em>kind to</em> (tốt bụng với ai).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 5</div>
+                <p>Our class went on a field trip to a history museum. Everyone was enthusiastic (14) _________ exploring new places and learning interesting facts. Many students were curious (15) _________ the old artifacts and asked lots of questions. One of our classmates was absent (16) _________ the trip because he was sick. I was really keen (17) _________ taking pictures and writing about my experience. It was a fun and memorable day!</p>
+            </div>
+
+            <div class="question-block" id="q14" data-correct="D">
+                <div class="question-text">Question 14</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(14, 'A')">A. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(14, 'B')">B. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(14, 'C')">C. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(14, 'D')">D. about</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. about</strong><br>
+                    Giải thích: Cấu trúc <em>enthusiastic about</em> (nhiệt tình/hào hứng về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q15" data-correct="A">
+                <div class="question-text">Question 15</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(15, 'A')">A. about</button>
+                    <button type="button" class="option-btn" onclick="selectOption(15, 'B')">B. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(15, 'C')">C. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(15, 'D')">D. from</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. about</strong><br>
+                    Giải thích: Cấu trúc <em>curious about</em> (tò mò về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q16" data-correct="C">
+                <div class="question-text">Question 16</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(16, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(16, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(16, 'C')">C. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(16, 'D')">D. for</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. from</strong><br>
+                    Giải thích: Cấu trúc <em>absent from</em> (vắng mặt khỏi).
+                </div>
+            </div>
+
+            <div class="question-block" id="q17" data-correct="A">
+                <div class="question-text">Question 17</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(17, 'A')">A. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(17, 'B')">B. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(17, 'C')">C. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(17, 'D')">D. out</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. on</strong><br>
+                    Giải thích: Cấu trúc <em>keen on</em> (yêu thích/say mê).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 6</div>
+                <p>Parent-teen relationships can be challenging but also rewarding. Parents feel proud (18) _________ their children when they work hard and achieve their goals. They want to get involved (19) _________ their teens' lives by giving advice and support. However, some teens are afraid (20) _________ sharing their problems because they worry about being judged. Others may become addicted (21) _________ video games or social media, making it harder to communicate. Understanding and patience help parents and teens build a strong relationship.</p>
+            </div>
+
+            <div class="question-block" id="q18" data-correct="A">
+                <div class="question-text">Question 18</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(18, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(18, 'B')">B. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(18, 'C')">C. with</button>
+                    <button type="button" class="option-btn" onclick="selectOption(18, 'D')">D. to</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. of</strong><br>
+                    Giải thích: Cấu trúc <em>proud of</em> (tự hào về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q19" data-correct="C">
+                <div class="question-text">Question 19</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(19, 'A')">A. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(19, 'B')">B. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(19, 'C')">C. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(19, 'D')">D. on</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. in</strong><br>
+                    Giải thích: Cấu trúc <em>involved in</em> (tham gia vào/liên quan tới).
+                </div>
+            </div>
+
+            <div class="question-block" id="q20" data-correct="B">
+                <div class="question-text">Question 20</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(20, 'A')">A. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(20, 'B')">B. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(20, 'C')">C. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(20, 'D')">D. with</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: B. of</strong><br>
+                    Giải thích: Cấu trúc <em>afraid of</em> (sợ hãi).
+                </div>
+            </div>
+
+            <div class="question-block" id="q21" data-correct="C">
+                <div class="question-text">Question 21</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(21, 'A')">A. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(21, 'B')">B. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(21, 'C')">C. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(21, 'D')">D. at</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. to</strong><br>
+                    Giải thích: Cấu trúc <em>addicted to</em> (nghiện cái gì).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 7</div>
+                <p>City life is exciting but also challenging. Some people enjoy the busy streets and modern buildings, while others get fed up (22) _________ the noise and crowds. Many big cities look similar (23) _________ each other, with tall skyscrapers, shopping malls, and busy roads. City life is suitable (24) _________ those who like fast-paced living and many job opportunities. However, pollution from traffic and factories can be harmful (25) _________ people's health. Despite the challenges, many people choose to live in cities for better education, jobs, and entertainment.</p>
+            </div>
+
+            <div class="question-block" id="q22" data-correct="D">
+                <div class="question-text">Question 22</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(22, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(22, 'B')">B. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(22, 'C')">C. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(22, 'D')">D. with</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. with</strong><br>
+                    Giải thích: Cấu trúc <em>fed up with</em> (chán ngấy với).
+                </div>
+            </div>
+
+            <div class="question-block" id="q23" data-correct="D">
+                <div class="question-text">Question 23</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(23, 'A')">A. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(23, 'B')">B. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(23, 'C')">C. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(23, 'D')">D. to</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. to</strong><br>
+                    Giải thích: Cấu trúc <em>similar to</em> (tương tự như).
+                </div>
+            </div>
+
+            <div class="question-block" id="q24" data-correct="C">
+                <div class="question-text">Question 24</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(24, 'A')">A. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(24, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(24, 'C')">C. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(24, 'D')">D. from</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. for</strong><br>
+                    Giải thích: Cấu trúc <em>suitable for</em> (phù hợp cho).
+                </div>
+            </div>
+
+            <div class="question-block" id="q25" data-correct="D">
+                <div class="question-text">Question 25</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(25, 'A')">A. with</button>
+                    <button type="button" class="option-btn" onclick="selectOption(25, 'B')">B. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(25, 'C')">C. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(25, 'D')">D. to</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. to</strong><br>
+                    Giải thích: Cấu trúc <em>harmful to</em> (có hại cho).
+                </div>
+            </div>
+
+            <div class="passage-box">
+                <div class="passage-title">Phần 8</div>
+                <p>Culture shock happens when people travel to a new country and face different customs and traditions. Those who are not experienced (26) _________ traveling may find it hard to adjust. They can feel lonely or anxious (27) _________ new foods, languages, or ways of greeting people. At first, some may feel ashamed (28) _________ making mistakes when speaking a new language. However, others are enthusiastic (29) _________ learning and exploring new cultures. Over time, people get used (30) _________ the differences and feel more comfortable. Culture shock is a challenge, but it also helps people grow and learn about the world.</p>
+            </div>
+
+            <div class="question-block" id="q26" data-correct="B">
+                <div class="question-text">Question 26</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(26, 'A')">A. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(26, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(26, 'C')">C. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(26, 'D')">D. to</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: B. in</strong><br>
+                    Giải thích: Cấu trúc <em>experienced in</em> (có kinh nghiệm trong).
+                </div>
+            </div>
+
+            <div class="question-block" id="q27" data-correct="A">
+                <div class="question-text">Question 27</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(27, 'A')">A. about</button>
+                    <button type="button" class="option-btn" onclick="selectOption(27, 'B')">B. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(27, 'C')">C. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(27, 'D')">D. on</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: A. about</strong><br>
+                    Giải thích: Cấu trúc <em>anxious about</em> (lo lắng/hồi hộp về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q28" data-correct="C">
+                <div class="question-text">Question 28</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(28, 'A')">A. to</button>
+                    <button type="button" class="option-btn" onclick="selectOption(28, 'B')">B. in</button>
+                    <button type="button" class="option-btn" onclick="selectOption(28, 'C')">C. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(28, 'D')">D. with</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. of</strong><br>
+                    Giải thích: Cấu trúc <em>ashamed of</em> (xấu hổ về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q29" data-correct="C">
+                <div class="question-text">Question 29</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(29, 'A')">A. of</button>
+                    <button type="button" class="option-btn" onclick="selectOption(29, 'B')">B. on</button>
+                    <button type="button" class="option-btn" onclick="selectOption(29, 'C')">C. about</button>
+                    <button type="button" class="option-btn" onclick="selectOption(29, 'D')">D. from</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: C. about</strong><br>
+                    Giải thích: Cấu trúc <em>enthusiastic about</em> (nhiệt tình/hào hứng về).
+                </div>
+            </div>
+
+            <div class="question-block" id="q30" data-correct="D">
+                <div class="question-text">Question 30</div>
+                <div class="options-grid">
+                    <button type="button" class="option-btn" onclick="selectOption(30, 'A')">A. at</button>
+                    <button type="button" class="option-btn" onclick="selectOption(30, 'B')">B. for</button>
+                    <button type="button" class="option-btn" onclick="selectOption(30, 'C')">C. from</button>
+                    <button type="button" class="option-btn" onclick="selectOption(30, 'D')">D. to</button>
+                </div>
+                <div class="explanation">
+                    <strong>Đáp án đúng: D. to</strong><br>
+                    Giải thích: Cấu trúc <em>get used to</em> (làm quen với).
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="submitQuiz()">Nộp bài</button>
+        </form>
+    </div>
+
+    <script>
+        const totalQuestions = 30;
+        let userAnswers = {};
+
+        function selectOption(questionId, option) {
+            // Lưu đáp án
+            userAnswers[questionId] = option;
+
+            // Xóa class selected khỏi các nút khác trong cùng câu
+            const buttons = document.querySelectorAll(`#q${questionId} .option-btn`);
+            buttons.forEach(btn => btn.classList.remove('selected'));
+
+            // Thêm class selected cho nút được chọn
+            // Tìm nút có text chứa "A.", "B.", etc. tương ứng
+            // Cách đơn giản hơn là duyệt qua và check innerText hoặc onclick
+            buttons.forEach(btn => {
+                if (btn.innerText.startsWith(option + ".")) {
+                    btn.classList.add('selected');
+                }
+            });
+
+            // Xóa báo lỗi nếu có
+            const questionBlock = document.getElementById(`q${questionId}`);
+            questionBlock.classList.remove('unanswered-error');
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const percentage = (answeredCount / totalQuestions) * 100;
+            
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = `${answeredCount}/${totalQuestions} câu`;
+
+            if (percentage === 100) {
+                document.getElementById('progress-bar').style.backgroundColor = '#28a745';
+            }
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let firstUnanswered = null;
+            let isComplete = true;
+
+            // Kiểm tra từng câu
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionBlock = document.getElementById(`q${i}`);
+                const correctAnswer = questionBlock.getAttribute('data-correct');
+                const userAnswer = userAnswers[i];
+
+                // Check incomplete
+                if (!userAnswer) {
+                    questionBlock.classList.add('unanswered-error');
+                    if (!firstUnanswered) firstUnanswered = questionBlock;
+                    isComplete = false;
+                } else {
+                    // Chấm điểm
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                    }
+                }
+            }
+
+            // Nếu chưa xong
+            if (!isComplete) {
+                if(firstUnanswered) {
+                    firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                alert("Bạn chưa hoàn thành tất cả các câu hỏi!");
+                return;
+            }
+
+            // Xử lý giao diện sau khi nộp
+            document.querySelector('.submit-btn').style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            document.getElementById('score-val').innerText = `${score}/${totalQuestions}`;
+            
+            let msg = "";
+            if(score === 30) msg = "Tuyệt vời! Bạn đã làm đúng hết.";
+            else if(score >= 20) msg = "Rất tốt! Bạn nắm khá vững kiến thức.";
+            else msg = "Hãy xem lại các lỗi sai để rút kinh nghiệm nhé.";
+            document.getElementById('score-msg').innerText = msg;
+
+            // Hiển thị đáp án và giải thích
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionBlock = document.getElementById(`q${i}`);
+                const correctAnswer = questionBlock.getAttribute('data-correct');
+                const userAnswer = userAnswers[i];
+                const buttons = questionBlock.querySelectorAll('.option-btn');
+                const explanation = questionBlock.querySelector('.explanation');
+
+                // Vô hiệu hóa nút
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    const optionChar = btn.innerText.charAt(0);
+                    
+                    // Tô màu đáp án đúng
+                    if (optionChar === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                    // Tô màu đáp án sai người dùng chọn
+                    if (userAnswer === optionChar && userAnswer !== correctAnswer) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+
+                // Hiện giải thích
+                explanation.style.display = 'block';
+            }
+            
+            // Scroll lên đầu xem điểm
+            document.getElementById('result-area').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
